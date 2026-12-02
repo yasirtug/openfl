@@ -1135,7 +1135,7 @@ class DisplayObject extends EventDispatcher implements IBitmapDrawable #if (open
 
 		__drawableType = DISPLAY_OBJECT;
 		// Interface membership is fixed for the lifetime of a display object.
-		__nativeOpenGLRenderable = Std.isOfType(this, Context3DNativeRenderable) ? cast this : null;
+		__nativeOpenGLRenderable = #if (haxe_ver >= 4.2) Std.isOfType #else Std.is #end (this, Context3DNativeRenderable) ? cast this : null;
 
 		__alpha = 1;
 		__blendMode = NORMAL;
